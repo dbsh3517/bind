@@ -1,0 +1,2806 @@
+/* ------------------------------
+   基本設定
+------------------------------ */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+[hidden]{
+  display:none !important;
+}
+
+:root{
+  --bg:#f4f8fa;
+  --surface:#ffffff;
+  --soft:#eaf4f8;
+
+  --ink:#20292e;
+  --muted:#61747e;
+  --line:#d5e4eb;
+
+  --accent:#37738e;
+  --bind-blue:#acd5e7;
+  --paper:#ffffff;
+
+  --logo-font:
+    "Arial Narrow",
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+}
+
+body{
+  padding:24px;
+
+  background:var(--bg);
+  color:var(--ink);
+
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Helvetica Neue",
+    "Hiragino Kaku Gothic ProN",
+    "Yu Gothic",
+    sans-serif;
+
+  font-weight:400;
+  line-height:1.7;
+
+  transition:
+    background-color .35s ease,
+    color .25s ease;
+}
+
+main{
+  width:100%;
+  max-width:880px;
+  margin:0 auto;
+}
+
+button,
+input,
+textarea,
+select{
+  font:inherit;
+}
+
+button{
+  border:none;
+  cursor:pointer;
+
+  transition:
+    background-color .2s ease,
+    color .2s ease,
+    opacity .2s ease,
+    transform .2s ease;
+}
+
+button:disabled{
+  opacity:.35;
+  cursor:not-allowed;
+}
+
+button:not(:disabled):active{
+  transform:scale(.98);
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible,
+.pageCaptionArea:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:4px;
+}
+
+.smallLabel,
+.menuLabel{
+  color:var(--muted);
+
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:2.2px;
+}
+
+.editor,
+.recorder,
+.card,
+.sideMenu,
+.backgroundDialog,
+.timelineFilters select{
+  transition:
+    background-color .35s ease,
+    color .25s ease,
+    border-color .35s ease;
+}
+
+/* ------------------------------
+   メインロゴ・カバー
+------------------------------ */
+
+.brandHero{
+  position:relative;
+  isolation:isolate;
+
+  margin:18px 0 34px;
+
+  background:var(--surface);
+}
+
+.brandHeader{
+  position:relative;
+  z-index:2;
+
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:24px;
+
+  min-height:226px;
+
+  padding:42px 40px 34px 60px;
+  border-left:22px solid var(--bind-blue);
+
+  pointer-events:none;
+}
+
+.brandKana{
+  margin:0 0 10px 5px;
+
+  font-size:12px;
+  font-weight:400;
+  letter-spacing:7px;
+  line-height:1.5;
+}
+
+.brandLogo{
+  font-family:var(--logo-font);
+  font-size:96px;
+  font-weight:300;
+  font-style:normal;
+
+  line-height:1;
+  letter-spacing:13px;
+}
+
+.brandTagline{
+  padding-bottom:5px;
+
+  color:var(--muted);
+
+  font-size:10px;
+  line-height:2;
+  letter-spacing:2px;
+}
+
+.brandFooter{
+  position:relative;
+  z-index:2;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+
+  min-height:29px;
+  padding:7px 16px;
+
+  background:var(--bind-blue);
+  color:#284653;
+
+  font-size:8px;
+  line-height:1.4;
+  letter-spacing:1.8px;
+}
+
+/* 3本のバインダーリング */
+
+.heroBinding{
+  position:absolute;
+  z-index:3;
+  top:24px;
+  left:12px;
+
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+
+  pointer-events:none;
+}
+
+.heroBinding span{
+  position:relative;
+
+  display:block;
+  width:32px;
+  height:4px;
+
+  background:var(--bind-blue);
+}
+
+.heroBinding span::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  right:-4px;
+
+  width:10px;
+  height:10px;
+
+  border-radius:50%;
+  background:var(--bind-blue);
+
+  transform:translateY(-50%);
+}
+
+/* カバー写真はヘッダーの後ろ */
+
+.brandHero .profileBanner{
+  position:absolute;
+  z-index:0;
+
+  top:0;
+  right:0;
+  bottom:29px;
+  left:0;
+
+  display:block;
+
+  width:100%;
+  height:calc(100% - 29px);
+
+  margin:0;
+  padding:0;
+
+  overflow:hidden;
+
+  border:0;
+  border-radius:0;
+
+  background:transparent;
+
+  transform:none;
+}
+
+.profileBanner img{
+  display:block;
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+  object-position:center;
+}
+
+.profileBanner:not(:disabled):active{
+  transform:none;
+}
+
+.brandHero.hasBanner .brandLogo,
+.brandHero.hasBanner .brandKana,
+.brandHero.hasBanner .brandTagline{
+  color:var(--banner-ink, #fff);
+
+  text-shadow:var(
+    --banner-shadow,
+    0 2px 18px rgba(0,0,0,.4)
+  );
+}
+
+.bannerEditHint{
+  position:absolute;
+  top:12px;
+  right:14px;
+
+  padding:5px 10px;
+
+  border-radius:20px;
+
+  background:rgba(0,0,0,.42);
+  color:#fff;
+
+  font-size:9px;
+  letter-spacing:.5px;
+
+  opacity:0;
+  transition:opacity .2s ease;
+}
+
+.profileBanner:hover .bannerEditHint,
+.profileBanner:focus-visible .bannerEditHint{
+  opacity:1;
+}
+
+.profileBanner:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:-4px;
+}
+
+/* ------------------------------
+   エディター
+------------------------------ */
+
+.editor{
+  padding:30px 34px;
+  margin-bottom:48px;
+
+  border:1px solid var(--line);
+  border-top:5px solid var(--bind-blue);
+
+  background:var(--surface);
+}
+
+.sectionHeading,
+.recorderTop{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.sectionHeading{
+  margin-bottom:20px;
+}
+
+textarea{
+  display:block;
+
+  width:100%;
+  min-height:110px;
+
+  padding:8px 0 14px;
+
+  border:none;
+  border-bottom:1px solid var(--line);
+  border-radius:0;
+
+  background:transparent;
+  color:var(--ink);
+
+  font-size:16px;
+  line-height:1.9;
+
+  resize:vertical;
+}
+
+textarea::placeholder{
+  color:var(--muted);
+}
+
+.messageCount{
+  margin-top:7px;
+
+  color:var(--muted);
+  text-align:right;
+
+  font-size:11px;
+  font-variant-numeric:tabular-nums;
+}
+
+.messageCount.atLimit{
+  color:var(--accent);
+}
+
+.photoLabel{
+  display:block;
+
+  margin-top:20px;
+  margin-bottom:8px;
+
+  font-size:12px;
+}
+
+input[type=file]{
+  width:100%;
+
+  color:var(--muted);
+  font-size:12px;
+}
+
+input[type=file]::file-selector-button{
+  padding:9px 14px;
+  margin-right:12px;
+
+  border:1px solid var(--line);
+  border-radius:0;
+
+  background:var(--soft);
+  color:var(--ink);
+
+  cursor:pointer;
+}
+
+#saveBtn{
+  width:100%;
+
+  margin-top:22px;
+  padding:15px;
+
+  border-radius:0;
+
+  background:var(--ink);
+  color:var(--surface);
+
+  font-size:13px;
+  letter-spacing:3px;
+}
+
+#saveBtn:hover:not(:disabled){
+  opacity:.85;
+}
+
+/* ------------------------------
+   録音
+------------------------------ */
+
+.recorder{
+  margin-top:26px;
+  padding:18px 24px;
+
+  border:1px solid var(--line);
+
+  background:var(--soft);
+  text-align:center;
+}
+
+.recordingLimit{
+  color:var(--muted);
+  font-size:10px;
+}
+
+#recordingTime{
+  margin:18px 0 14px;
+
+  font-family:var(--logo-font);
+  font-size:32px;
+  font-weight:300;
+  letter-spacing:3px;
+
+  line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+
+#waveform{
+  display:block;
+
+  width:100%;
+  height:54px;
+
+  background:transparent;
+}
+
+.recordArea{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:20px;
+
+  margin-top:14px;
+}
+
+.recordControlBtn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  width:48px;
+  height:48px;
+
+  border:1px solid var(--line);
+  border-radius:50%;
+
+  background:var(--surface);
+}
+
+.recordControlBtn:hover:not(:disabled){
+  background:var(--bg);
+}
+
+.recordIcon{
+  display:block;
+
+  width:18px;
+  height:18px;
+
+  border-radius:50%;
+  background:var(--accent);
+}
+
+.stopIcon{
+  display:block;
+
+  width:15px;
+  height:15px;
+
+  border-radius:1px;
+  background:var(--accent);
+}
+
+.recorder.isRecording{
+  border-color:var(--accent);
+}
+
+.recorder.isRecording #recordingTime{
+  color:var(--accent);
+}
+
+#audioStatus{
+  margin-top:12px;
+
+  color:var(--muted);
+  font-size:11px;
+}
+
+#audioPreview{
+  width:100%;
+  height:40px;
+  margin-top:14px;
+}
+
+/* ------------------------------
+   タイムライン
+------------------------------ */
+
+.timelineHeading{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:16px;
+
+  padding-bottom:18px;
+  margin-bottom:24px;
+
+  border-bottom:3px solid var(--bind-blue);
+}
+
+.timelineTitleArea{
+  flex:1;
+  min-width:0;
+}
+
+.timelineTitleRow{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px 16px;
+
+  margin-top:7px;
+}
+
+.timelineHeading h2{
+  font-size:18px;
+  font-weight:400;
+  letter-spacing:1px;
+}
+
+.timelineFilters{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.timelineFilters select{
+  min-height:36px;
+  padding:6px 10px;
+
+  border:1px solid var(--line);
+  border-radius:0;
+
+  background:var(--surface);
+  color:var(--ink);
+
+  font-size:12px;
+  line-height:1.4;
+
+  cursor:pointer;
+}
+
+.postCount{
+  color:var(--muted);
+
+  font-size:10px;
+  white-space:nowrap;
+}
+
+#timeline{
+  display:flex;
+  flex-direction:column;
+  gap:28px;
+}
+
+.card{
+  position:relative;
+
+  padding:26px 30px 20px;
+
+  border:1px solid var(--line);
+  border-bottom:10px solid var(--bind-blue);
+
+  background:var(--surface);
+}
+
+.date{
+  margin-bottom:20px;
+
+  color:var(--muted);
+
+  font-size:10px;
+  letter-spacing:1.5px;
+}
+
+.memoryContent{
+  display:grid;
+  grid-template-columns:
+    minmax(0, 1.35fr)
+    minmax(0, 1fr);
+
+  align-items:center;
+  gap:28px;
+}
+
+.memoryPhotos{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+
+  min-width:0;
+}
+
+.memoryPhotos img{
+  display:block;
+
+  width:100%;
+  height:auto;
+  max-height:380px;
+
+  object-fit:contain;
+}
+
+.message{
+  min-width:0;
+
+  font-size:14px;
+  line-height:2;
+
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  line-break:strict;
+}
+
+.memoryContent.withoutPhoto,
+.memoryContent.withoutMessage{
+  grid-template-columns:minmax(0, 1fr);
+}
+
+.memoryContent.withoutPhoto .message{
+  padding:10px 0 18px;
+  font-size:16px;
+}
+
+.memoryContent.withoutMessage .memoryPhotos img{
+  max-height:440px;
+}
+
+.card audio{
+  display:block;
+
+  width:100%;
+  height:40px;
+
+  margin-top:22px;
+}
+
+.deleteBtn{
+  display:block;
+
+  margin-top:16px;
+  margin-left:auto;
+
+  padding:6px 12px;
+
+  background:transparent;
+  color:var(--muted);
+
+  font-size:11px;
+}
+
+.deleteBtn:hover{
+  background:var(--soft);
+}
+
+.emptyTimeline{
+  padding:42px 16px;
+
+  text-align:center;
+  color:var(--muted);
+
+  font-size:13px;
+}
+
+.routeStatus{
+  padding:16px;
+  margin-bottom:20px;
+
+  border:1px solid var(--accent);
+  background:var(--surface);
+
+  font-size:12px;
+}
+
+.highlightMemory{
+  outline:2px solid var(--accent);
+  outline-offset:4px;
+}
+
+/* ------------------------------
+   フッター
+------------------------------ */
+
+.siteFooter{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+
+  padding:56px 0 24px;
+
+  color:var(--muted);
+
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.footerLogo{
+  color:var(--ink);
+
+  font-family:var(--logo-font);
+  font-size:30px;
+  font-weight:300;
+  letter-spacing:6px;
+}
+
+/* ------------------------------
+   メニュー
+------------------------------ */
+
+.menuBtn{
+  position:fixed;
+  top:20px;
+  left:20px;
+  z-index:1001;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+
+  width:44px;
+  height:44px;
+
+  border:1px solid var(--line);
+
+  background:var(--surface);
+}
+
+.menuBtn span{
+  width:17px;
+  height:1px;
+
+  background:var(--ink);
+}
+
+.menuOverlay{
+  position:fixed;
+  inset:0;
+  z-index:1002;
+
+  background:rgba(15,30,40,.35);
+
+  opacity:0;
+  visibility:hidden;
+
+  transition:
+    opacity .25s ease,
+    visibility .25s ease;
+}
+
+.menuOverlay.show{
+  opacity:1;
+  visibility:visible;
+}
+
+.sideMenu{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:1003;
+
+  width:min(320px, 86vw);
+
+  height:100vh;
+  height:100dvh;
+
+  overflow-y:auto;
+
+  padding:
+    calc(24px + env(safe-area-inset-top))
+    24px
+    calc(24px + env(safe-area-inset-bottom));
+
+  background:var(--surface);
+  color:var(--ink);
+
+  box-shadow:8px 0 30px rgba(0,0,0,.1);
+
+  transform:translateX(-105%);
+  visibility:hidden;
+
+  transition:
+    transform .3s ease,
+    visibility .3s ease,
+    background-color .35s ease,
+    color .25s ease;
+}
+
+.sideMenu.open{
+  transform:translateX(0);
+  visibility:visible;
+}
+
+body.menuOpen,
+body.bookOpen,
+body.backgroundOpen{
+  overflow:hidden;
+}
+
+.sideMenuHeader{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding-bottom:20px;
+
+  border-bottom:1px solid var(--line);
+}
+
+.closeMenuBtn{
+  display:grid;
+  place-items:center;
+
+  width:34px;
+  height:34px;
+
+  background:var(--soft);
+  color:var(--ink);
+
+  font-size:23px;
+  line-height:1;
+}
+
+.profileArea{
+  display:flex;
+  align-items:center;
+  gap:14px;
+
+  padding:26px 0;
+
+  border-bottom:1px solid var(--line);
+}
+
+.profileIcon{
+  flex-shrink:0;
+
+  display:grid;
+  place-items:center;
+
+  width:48px;
+  height:48px;
+
+  background:var(--bind-blue);
+  color:#203340;
+}
+
+.profileName{
+  font-size:15px;
+  font-weight:500;
+}
+
+.profileAddress{
+  margin-top:4px;
+
+  color:var(--muted);
+  font-size:10px;
+}
+
+.nightModeArea{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:24px 0;
+
+  border-bottom:1px solid var(--line);
+}
+
+.nightModeTitle{
+  font-size:13px;
+}
+
+.nightModeStatus{
+  color:var(--muted);
+  font-size:11px;
+}
+
+.nightModeBtn{
+  position:relative;
+
+  width:48px;
+  height:28px;
+
+  border-radius:999px;
+
+  background:#c8d7df;
+}
+
+.nightModeKnob{
+  position:absolute;
+  top:3px;
+  left:3px;
+
+  width:22px;
+  height:22px;
+
+  border-radius:50%;
+  background:#fff;
+
+  transition:transform .25s ease;
+}
+
+.nightModeBtn.active{
+  background:var(--accent);
+}
+
+.nightModeBtn.active .nightModeKnob{
+  transform:translateX(20px);
+}
+
+/* ------------------------------
+   メニュー内の小さな本
+------------------------------ */
+
+.bindMenuArea{
+  padding-top:26px;
+}
+
+.bindMenuArea > .menuLabel{
+  margin-bottom:12px;
+  font-size:8px;
+}
+
+.bindBtn{
+  position:relative;
+  isolation:isolate;
+
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px;
+
+  width:100%;
+  min-height:174px;
+
+  padding:24px 20px 22px 47px;
+
+  overflow:hidden;
+
+  border:1px solid #d5e4eb;
+
+  background:#fff;
+  color:#20292e;
+
+  box-shadow:3px 4px 0 #dbe9ef;
+
+  text-align:left;
+}
+
+.bindBtn::before{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:0;
+
+  width:20px;
+  background:#acd5e7;
+}
+
+.miniBinding{
+  position:absolute;
+  top:22px;
+  left:12px;
+
+  width:25px;
+  height:42px;
+
+  background:
+    radial-gradient(
+      circle at 20px 5px,
+      #acd5e7 0 4px,
+      transparent 4.5px
+    ),
+    radial-gradient(
+      circle at 20px 21px,
+      #acd5e7 0 4px,
+      transparent 4.5px
+    ),
+    radial-gradient(
+      circle at 20px 37px,
+      #acd5e7 0 4px,
+      transparent 4.5px
+    ),
+    linear-gradient(#acd5e7, #acd5e7)
+      0 3px / 20px 4px no-repeat,
+    linear-gradient(#acd5e7, #acd5e7)
+      0 19px / 20px 4px no-repeat,
+    linear-gradient(#acd5e7, #acd5e7)
+      0 35px / 20px 4px no-repeat;
+}
+
+.bindBtnText{
+  display:flex;
+  flex-direction:column;
+}
+
+.bindBtnKana{
+  margin:0 0 5px 2px;
+
+  font-size:8px;
+  letter-spacing:4px;
+}
+
+.bindBtnLogo{
+  font-family:var(--logo-font);
+  font-size:47px;
+  font-weight:300;
+  letter-spacing:7px;
+  line-height:1;
+}
+
+.bindBtnCaption{
+  margin-top:17px;
+
+  color:#61747e;
+
+  font-size:7px;
+  letter-spacing:2px;
+}
+
+.bindBtnArrow{
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+
+  width:30px;
+  height:30px;
+
+  border:1px solid #c7dce6;
+  border-radius:50%;
+
+  color:#37738e;
+  font-size:18px;
+}
+
+.bindBtn:hover{
+  background:#f5fafc;
+  transform:translateY(-2px);
+}
+
+.bindDescription{
+  margin-top:18px;
+
+  color:var(--muted);
+
+  font-size:10px;
+  line-height:1.9;
+}
+
+/* ------------------------------
+   背景設定
+------------------------------ */
+
+.backgroundMenuArea{
+  padding:20px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.backgroundSettingsBtn{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  width:100%;
+  padding:4px 0;
+
+  text-align:left;
+
+  color:var(--ink);
+  background:transparent;
+}
+
+.backgroundMenuTitle{
+  display:block;
+  font-size:13px;
+}
+
+.backgroundMenuDescription{
+  display:block;
+
+  margin-top:3px;
+
+  color:var(--muted);
+  font-size:10px;
+}
+
+.backgroundDialog{
+  width:min(700px, calc(100vw - 24px));
+
+  max-height:calc(100vh - 24px);
+  max-height:calc(100dvh - 24px);
+
+  margin:auto;
+
+  border:1px solid var(--line);
+  border-top:5px solid var(--bind-blue);
+
+  background:var(--surface);
+  color:var(--ink);
+
+  overflow:auto;
+}
+
+.backgroundDialog::backdrop{
+  background:rgba(15,30,40,.65);
+  backdrop-filter:blur(5px);
+}
+
+.backgroundDialogInner{
+  padding:28px;
+}
+
+.backgroundHeader{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+
+.backgroundHeader h2{
+  margin-top:6px;
+
+  font-size:23px;
+  font-weight:400;
+}
+
+.backgroundIntro{
+  margin:14px 0 20px;
+
+  color:var(--muted);
+  font-size:12px;
+}
+
+.cropViewport{
+  position:relative;
+
+  width:100%;
+  aspect-ratio:3 / 1;
+
+  overflow:hidden;
+
+  border:1px solid var(--line);
+  background:var(--soft);
+
+  touch-action:none;
+}
+
+.cropViewport.hasImage{
+  cursor:grab;
+}
+
+.cropViewport.dragging{
+  cursor:grabbing;
+}
+
+#cropCanvas{
+  display:block;
+  width:100%;
+  height:100%;
+}
+
+#cropPlaceholder{
+  position:absolute;
+  inset:0;
+
+  display:grid;
+  align-content:center;
+
+  text-align:center;
+  color:var(--muted);
+
+  font-size:13px;
+
+  pointer-events:none;
+}
+
+#cropPlaceholder span{
+  margin-top:6px;
+  font-size:10px;
+}
+
+.cropHelp{
+  margin:8px 0 18px;
+
+  font-size:11px;
+  color:var(--muted);
+}
+
+.backgroundChooseBtn{
+  display:block;
+
+  width:100%;
+  padding:10px;
+
+  border:1px solid var(--line);
+
+  background:var(--soft);
+
+  font-size:12px;
+  text-align:center;
+
+  cursor:pointer;
+}
+
+.backgroundChooseBtn:has(+ input:focus-visible){
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+}
+
+.visuallyHidden{
+  position:absolute !important;
+
+  width:1px !important;
+  height:1px !important;
+
+  padding:0 !important;
+  margin:-1px !important;
+
+  overflow:hidden;
+  clip-path:inset(50%);
+
+  white-space:nowrap;
+  border:0 !important;
+}
+
+.cropControls{
+  min-width:0;
+  margin-top:18px;
+  border:0;
+}
+
+.cropControls:disabled{
+  opacity:.35;
+}
+
+.cropControls label{
+  display:flex;
+  justify-content:space-between;
+
+  margin-top:10px;
+  font-size:12px;
+}
+
+.cropControls input{
+  display:block;
+
+  width:100%;
+  height:28px;
+
+  accent-color:var(--accent);
+  cursor:pointer;
+}
+
+.subtleBtn{
+  padding:9px 0;
+
+  background:transparent;
+  color:var(--muted);
+
+  font-size:11px;
+}
+
+.backgroundStatus{
+  min-height:22px;
+  margin-top:10px;
+
+  font-size:12px;
+  color:var(--accent);
+}
+
+.backgroundActions{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+
+  margin-top:14px;
+  padding-top:18px;
+
+  border-top:1px solid var(--line);
+}
+
+.backgroundActions > div{
+  display:flex;
+  gap:8px;
+  margin-left:auto;
+}
+
+.primaryBtn,
+.secondaryBtn{
+  padding:10px 16px;
+
+  border:1px solid var(--line);
+
+  font-size:12px;
+}
+
+.primaryBtn{
+  background:var(--ink);
+  color:var(--surface);
+}
+
+.secondaryBtn{
+  background:transparent;
+  color:var(--ink);
+}
+
+/* ------------------------------
+   本のプレビュー画面
+------------------------------ */
+
+.bookDialog{
+  --paper:#ffffff;
+  --bind-blue:#acd5e7;
+
+  width:min(1080px, calc(100vw - 32px));
+
+  max-height:calc(100vh - 32px);
+  max-height:calc(100dvh - 32px);
+
+  margin:auto;
+  padding:0;
+
+  border:1px solid #cedfe7;
+
+  background:#edf3f6;
+  color:#20292e;
+
+  overflow-y:auto;
+  overflow-x:hidden;
+
+  color-scheme:light;
+}
+
+.bookDialog::backdrop{
+  background:rgba(15,30,40,.7);
+  backdrop-filter:blur(8px);
+}
+
+.bookDialogInner{
+  padding:30px;
+}
+
+.bookHeader{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+
+  padding-bottom:20px;
+
+  border-bottom:1px solid #cedfe7;
+}
+
+.bookEyebrow{
+  margin-bottom:6px;
+
+  color:#61747e;
+
+  font-size:8px;
+  letter-spacing:2px;
+}
+
+.bookHeader h2{
+  font-size:23px;
+  font-weight:400;
+  letter-spacing:3px;
+  line-height:1.5;
+}
+
+.closeBookBtn{
+  flex-shrink:0;
+
+  display:grid;
+  place-items:center;
+
+  width:36px;
+  height:36px;
+
+  border:1px solid #c5d9e3;
+
+  background:transparent;
+  color:#20292e;
+
+  font-size:23px;
+  line-height:1;
+}
+
+.closeBookBtn:hover{
+  background:#dfeaf0;
+}
+
+.bookIntro{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+
+  padding:18px 0 0;
+
+  color:#61747e;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.previewBadge{
+  flex-shrink:0;
+
+  font-size:8px;
+  letter-spacing:1.5px;
+}
+
+.bookStatus{
+  min-height:20px;
+  margin-top:8px;
+
+  color:#61747e;
+  font-size:10px;
+}
+
+/* ------------------------------
+   本の固定サイズ
+   見開き 880 × 304
+------------------------------ */
+
+.bookStage{
+  position:relative;
+
+  width:100%;
+  height:380px;
+
+  margin-top:6px;
+  padding:0;
+
+  overflow:hidden;
+}
+
+.bookObject{
+  position:absolute;
+  isolation:isolate;
+
+  width:880px;
+  height:304px;
+
+  top:28px;
+  left:0;
+
+  transform-origin:top left;
+}
+
+.bookCover{
+  position:absolute;
+  z-index:0;
+
+  top:3px;
+  right:-4px;
+  bottom:-9px;
+  left:-4px;
+
+  border:1px solid #9ec7d9;
+
+  background:#acd5e7;
+
+  box-shadow:0 12px 24px rgba(37,62,77,.15);
+}
+
+.bookPageEdges{
+  position:absolute;
+  z-index:1;
+
+  top:3px;
+  right:-2px;
+  bottom:-6px;
+  left:-2px;
+
+  border:1px solid #d2dde2;
+
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      #ffffff 0,
+      #ffffff 2px,
+      #dce5e9 2px,
+      #dce5e9 3px
+    );
+}
+
+.bookSpread{
+  position:relative;
+  z-index:2;
+
+  display:grid;
+  grid-template-columns:440px 440px;
+  grid-template-rows:304px;
+
+  width:880px;
+  height:304px;
+
+  background:#ffffff;
+
+  box-shadow:0 0 0 1px #d9e5ea;
+}
+
+/* 中央の青い線と3本のリング */
+
+.bookSpread::after{
+  content:"";
+
+  position:absolute;
+  z-index:4;
+
+  top:0;
+  bottom:0;
+  left:50%;
+
+  width:40px;
+
+  transform:translateX(-50%);
+
+  background:
+    linear-gradient(#acd5e7, #acd5e7)
+      center / 5px 100% no-repeat,
+
+    radial-gradient(
+      circle at 5px 31px,
+      #acd5e7 0 4px,
+      transparent 4.5px
+    ),
+
+    radial-gradient(
+      circle at 35px 31px,
+      #acd5e7 0 4px,
+      transparent 4.5px
+    ),
+
+    radial-gradient(
+      circle at 5px 49px,
+      #acd5e7 0 4px,
+      transparent 4.5px
+    ),
+
+    radial-gradient(
+      circle at 35px 49px,
+      #acd5e7 0 4px,
+      transparent 4.5px
+    ),
+
+    radial-gradient(
+      circle at 5px 67px,
+      #acd5e7 0 4px,
+      transparent 4.5px
+    ),
+
+    radial-gradient(
+      circle at 35px 67px,
+      #acd5e7 0 4px,
+      transparent 4.5px
+    ),
+
+    linear-gradient(#acd5e7, #acd5e7)
+      center 29px / 30px 4px no-repeat,
+
+    linear-gradient(#acd5e7, #acd5e7)
+      center 47px / 30px 4px no-repeat,
+
+    linear-gradient(#acd5e7, #acd5e7)
+      center 65px / 30px 4px no-repeat;
+
+  pointer-events:none;
+}
+
+/* ------------------------------
+   本文ページ
+------------------------------ */
+
+.bookPage{
+  position:relative;
+
+  display:flex;
+  flex-direction:column;
+
+  width:440px;
+  height:304px;
+
+  min-width:0;
+  min-height:0;
+
+  padding:20px 26px 28px;
+
+  overflow:hidden;
+
+  background:#fff;
+  color:#20292e;
+}
+
+.leftPage{
+  padding-right:32px;
+}
+
+.rightPage{
+  padding-left:32px;
+}
+
+.pageRunningHead{
+  flex-shrink:0;
+
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+
+  height:12px;
+  margin-bottom:10px;
+
+  color:#61747e;
+
+  font-size:8px;
+  letter-spacing:1px;
+  line-height:1;
+}
+
+.pageContent{
+  display:grid;
+
+  grid-template-columns:
+    minmax(0, 1.55fr)
+    minmax(0, 1fr);
+
+  grid-template-rows:
+    minmax(0, 1fr)
+    66px;
+
+  gap:8px 16px;
+
+  height:228px;
+
+  flex-shrink:0;
+  min-width:0;
+  min-height:0;
+}
+
+.pagePhotoArea{
+  grid-column:1;
+  grid-row:1 / 3;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  min-width:0;
+  min-height:0;
+
+  width:100%;
+  height:228px;
+}
+
+.pagePhoto{
+  display:block;
+
+  width:auto;
+  height:auto;
+
+  max-width:100%;
+  max-height:228px;
+
+  object-fit:contain;
+}
+
+.pageCaptionArea{
+  grid-column:2;
+  grid-row:1;
+
+  min-width:0;
+  min-height:0;
+
+  padding:4px 1px 0;
+
+  overflow:auto;
+  scrollbar-width:thin;
+}
+
+.captionText{
+  font-size:10.5px;
+  font-weight:400;
+
+  line-height:1.8;
+  letter-spacing:.25px;
+
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  line-break:strict;
+}
+
+/* 音声がないページは本文領域を広げる */
+
+.pageContent.withoutVoice .pageCaptionArea{
+  grid-row:1 / 3;
+  align-content:center;
+}
+
+.pageContent.withoutVoice .pageVoiceArea{
+  display:none;
+}
+
+/* 写真がないページ */
+
+.pageContent.withoutPhoto .pagePhotoArea{
+  display:none;
+}
+
+.pageContent.withoutPhoto .pageCaptionArea{
+  grid-column:1 / -1;
+  padding:14px 24px;
+}
+
+.pageContent.withoutPhoto .captionText{
+  font-size:14px;
+  line-height:1.9;
+}
+
+.pageContent.withoutPhoto .pageVoiceArea{
+  grid-column:1 / -1;
+  padding-left:24px;
+}
+
+/* 写真のみの場合 */
+
+.pageContent.withoutMessage.withoutVoice .pagePhotoArea{
+  grid-column:1 / -1;
+}
+
+.pageContent.withoutMessage .pageCaptionArea{
+  display:none;
+}
+
+/* ページ下部の水色帯 */
+
+.pageFooter{
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+
+  height:18px;
+  padding:0 12px;
+
+  background:#acd5e7;
+  color:#284653;
+
+  font-size:8px;
+  letter-spacing:1px;
+}
+
+.leftPage .pageFooter{
+  justify-content:flex-start;
+}
+
+.blankPage{
+  border-bottom:18px solid #acd5e7;
+}
+
+/* ------------------------------
+   QR・音声
+------------------------------ */
+
+.pageVoiceArea{
+  grid-column:2;
+  grid-row:2;
+
+  display:flex;
+  align-items:flex-end;
+
+  min-width:0;
+  min-height:0;
+}
+
+.pageVoice{
+  display:flex;
+  align-items:center;
+  gap:5px;
+
+  min-width:0;
+}
+
+.pageQR{
+  flex:0 0 60px;
+
+  width:60px;
+  height:60px;
+
+  padding:5px;
+
+  background:#fff;
+}
+
+.pageQR img,
+.pageQR canvas{
+  display:block;
+
+  max-width:100%;
+  height:auto !important;
+
+  image-rendering:pixelated;
+}
+
+.pageQR table{
+  max-width:100%;
+}
+
+.listenBtn{
+  min-width:0;
+  padding:10px 0;
+
+  background:transparent;
+  color:#37738e;
+
+  font-size:9px;
+  line-height:1.7;
+
+  text-align:left;
+  white-space:normal;
+}
+
+.listenBtn:hover{
+  text-decoration:underline;
+}
+
+.qrUnavailable{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  color:#61747e;
+  text-align:center;
+
+  font-size:8px;
+  line-height:1.5;
+}
+
+/* ------------------------------
+   表紙
+------------------------------ */
+
+.bookObject.isCover .bookCover{
+  left:216px;
+  right:216px;
+}
+
+.bookObject.isCover .bookPageEdges{
+  left:220px;
+  right:218px;
+}
+
+.bookObject.isCover .bookSpread{
+  display:block;
+
+  background:transparent;
+  box-shadow:none;
+}
+
+.bookObject.isCover .bookSpread::after{
+  display:none;
+}
+
+.bookFrontCover{
+  position:absolute;
+  top:0;
+  left:220px;
+
+  display:flex;
+  flex-direction:column;
+
+  width:440px;
+  height:304px;
+
+  padding:26px 26px 25px 100px;
+
+  overflow:hidden;
+
+  border:1px solid #d5e4eb;
+
+  background:#fff;
+  color:#111;
+
+  box-shadow:2px 3px 6px rgba(36,68,88,.09);
+}
+
+.bookFrontCover::before{
+  content:"";
+
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:32px;
+
+  width:42px;
+
+  background:#acd5e7;
+}
+
+.coverBinding{
+  position:absolute;
+  top:24px;
+  left:68px;
+
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.coverBinding span{
+  position:relative;
+
+  display:block;
+  width:23px;
+  height:4px;
+
+  background:#acd5e7;
+}
+
+.coverBinding span::after{
+  content:"";
+
+  position:absolute;
+  top:50%;
+  right:-4px;
+
+  width:10px;
+  height:10px;
+
+  border-radius:50%;
+  background:#acd5e7;
+
+  transform:translateY(-50%);
+}
+
+.coverTop{
+  display:flex;
+  justify-content:flex-end;
+
+  color:#61747e;
+
+  font-size:8px;
+  letter-spacing:2px;
+}
+
+.coverCenter{
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  justify-content:flex-end;
+
+  padding-bottom:19px;
+}
+
+.coverKana{
+  margin:0 0 8px 4px;
+
+  font-size:11px;
+  font-weight:400;
+
+  letter-spacing:6px;
+  line-height:1.5;
+}
+
+.coverLogo{
+  font-family:var(--logo-font);
+  font-size:64px;
+  font-weight:300;
+  font-style:normal;
+
+  letter-spacing:10px;
+  line-height:1;
+}
+
+.coverBottom{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.coverDate,
+.coverEdition{
+  color:#61747e;
+
+  font-size:8px;
+  letter-spacing:1px;
+}
+
+.coverEdition{
+  font-size:7px;
+}
+
+/* ------------------------------
+   ページ移動・音声プレーヤー
+------------------------------ */
+
+.bookNavigation{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:24px;
+
+  margin-top:6px;
+}
+
+.pageNavBtn{
+  min-width:90px;
+  padding:10px 14px;
+
+  border:1px solid transparent;
+
+  background:transparent;
+  color:#354f5e;
+
+  font-size:11px;
+  letter-spacing:.5px;
+}
+
+.pageNavBtn:hover:not(:disabled){
+  border-bottom-color:#37738e;
+}
+
+.spreadIndicator{
+  min-width:100px;
+
+  text-align:center;
+  color:#61747e;
+
+  font-size:9px;
+  letter-spacing:1.5px;
+  font-variant-numeric:tabular-nums;
+}
+
+.bookAudioArea{
+  max-width:440px;
+
+  margin:20px auto 0;
+  padding:12px;
+}
+
+#bookAudioPlayer{
+  display:block;
+  width:100%;
+  height:40px;
+}
+
+/* ------------------------------
+   本にするボタン
+------------------------------ */
+
+.bookFooter{
+  margin-top:24px;
+  padding-top:24px;
+
+  border-top:1px solid #cedfe7;
+
+  text-align:center;
+}
+
+.bookOrderBtn{
+  position:relative;
+
+  display:inline-flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+
+  width:min(100%, 360px);
+  min-height:84px;
+
+  padding:20px 24px;
+
+  overflow:hidden;
+
+  border:1px solid #203b49;
+
+  background:#203b49;
+  color:#fff;
+
+  text-decoration:none;
+  text-align:left;
+
+  transition:
+    background .25s ease,
+    transform .25s ease;
+}
+
+.bookOrderBtn::before{
+  content:"";
+
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:0;
+
+  width:5px;
+
+  background:#acd5e7;
+}
+
+.bookOrderBtn:hover{
+  background:#31566a;
+  transform:translateY(-2px);
+}
+
+.bookOrderLogo{
+  flex-shrink:0;
+
+  font-family:var(--logo-font);
+  font-size:33px;
+  font-weight:300;
+
+  line-height:1;
+  letter-spacing:5px;
+}
+
+.bookOrderLabel{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:12px;
+
+  font-size:10px;
+  line-height:1.6;
+  letter-spacing:.5px;
+}
+
+.bookOrderLabel > span{
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+
+  width:29px;
+  height:29px;
+
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:50%;
+
+  font-size:17px;
+}
+
+.bookPrototypeNote{
+  max-width:430px;
+  margin:12px auto 0;
+
+  color:#61747e;
+
+  font-size:9px;
+  line-height:1.7;
+}
+
+.bookPrototypeNote + .bookPrototypeNote{
+  margin-top:5px;
+}
+
+/* ------------------------------
+   ナイトモード
+------------------------------ */
+
+body.nightMode{
+  --bg:#152129;
+  --surface:#1d2e38;
+  --soft:#253c49;
+
+  --ink:#edf7fb;
+  --muted:#acc2ce;
+  --line:#3e5867;
+
+  --accent:#acd5e7;
+  --bind-blue:#719fb5;
+
+  color-scheme:dark;
+}
+
+body.nightMode .bookDialog{
+  --bind-blue:#acd5e7;
+  color-scheme:light;
+}
+
+body.nightMode .bindBtn{
+  border-color:#8ab4c8;
+  box-shadow:3px 4px 0 #3e5867;
+}
+
+body.nightMode .brandFooter{
+  color:#152b37;
+}
+
+/* ------------------------------
+   スマートフォン
+------------------------------ */
+
+@media(max-width:600px){
+  body{
+    padding:16px;
+  }
+
+  .menuBtn{
+    top:14px;
+    left:14px;
+
+    width:40px;
+    height:40px;
+  }
+
+  .brandHero{
+    margin-top:50px;
+    margin-bottom:26px;
+  }
+
+  .brandHeader{
+    min-height:190px;
+
+    padding:34px 20px 28px 37px;
+    border-left-width:16px;
+  }
+
+  .brandKana{
+    margin-left:3px;
+
+    font-size:10px;
+    letter-spacing:5px;
+  }
+
+  .brandLogo{
+    font-size:72px;
+    letter-spacing:10px;
+  }
+
+  .brandTagline{
+    display:none;
+  }
+
+  .heroBinding{
+    top:22px;
+    left:8px;
+  }
+
+  .heroBinding span{
+    width:25px;
+  }
+
+  .brandFooter{
+    gap:8px;
+    padding:7px 10px;
+
+    font-size:6px;
+    letter-spacing:1px;
+  }
+
+  .editor{
+    padding:22px 18px;
+    margin-bottom:38px;
+  }
+
+  .sectionHeading{
+    margin-bottom:16px;
+  }
+
+  .smallLabel{
+    font-size:9px;
+    letter-spacing:1.5px;
+  }
+
+  .recorder{
+    padding:16px;
+  }
+
+  .timelineHeading{
+    align-items:flex-start;
+    gap:10px;
+  }
+
+  .timelineTitleRow{
+    gap:10px;
+  }
+
+  .timelineHeading h2{
+    font-size:16px;
+  }
+
+  .timelineFilters select{
+    padding:6px 8px;
+    font-size:12px;
+  }
+
+  .postCount{
+    padding-top:3px;
+    font-size:9px;
+  }
+
+  #timeline{
+    gap:22px;
+  }
+
+  .card{
+    padding:22px 18px 16px;
+  }
+
+  .date{
+    margin-bottom:16px;
+  }
+
+  .memoryContent{
+    grid-template-columns:minmax(0, 1fr);
+    gap:18px;
+  }
+
+  .memoryPhotos img{
+    max-height:360px;
+  }
+
+  .message{
+    font-size:14px;
+    line-height:1.9;
+  }
+
+  .bindBtn{
+    min-height:164px;
+  }
+
+  .bookDialog{
+    width:calc(100vw - 12px);
+
+    max-height:calc(100vh - 16px);
+    max-height:calc(100dvh - 16px);
+  }
+
+  .bookDialogInner{
+    padding:20px 10px;
+  }
+
+  .bookHeader{
+    margin:0 6px;
+    padding-bottom:16px;
+    gap:12px;
+  }
+
+  .bookHeader h2{
+    font-size:19px;
+    letter-spacing:2px;
+  }
+
+  .bookEyebrow{
+    font-size:7px;
+  }
+
+  .closeBookBtn{
+    width:32px;
+    height:32px;
+    font-size:21px;
+  }
+
+  .bookIntro{
+    padding:16px 6px 0;
+    font-size:8px;
+  }
+
+  .previewBadge{
+    font-size:7px;
+    letter-spacing:1px;
+  }
+
+  .bookStatus{
+    padding:0 6px;
+    font-size:9px;
+  }
+
+  .bookNavigation{
+    gap:10px;
+  }
+
+  .pageNavBtn{
+    min-width:76px;
+    padding:10px;
+
+    font-size:10px;
+  }
+
+  .spreadIndicator{
+    min-width:70px;
+    font-size:9px;
+  }
+
+  .bookFooter{
+    margin-top:20px;
+    padding:20px 6px 0;
+  }
+
+  .bookOrderBtn{
+    width:min(100%, 320px);
+    min-height:78px;
+
+    gap:16px;
+    padding:18px 20px;
+  }
+
+  .bookOrderLogo{
+    font-size:29px;
+    letter-spacing:4px;
+  }
+
+  .bookOrderLabel{
+    gap:10px;
+    font-size:9px;
+  }
+
+  .bookOrderLabel > span{
+    width:27px;
+    height:27px;
+    font-size:16px;
+  }
+
+  .bookPrototypeNote{
+    max-width:320px;
+    font-size:8px;
+  }
+
+  .backgroundDialogInner{
+    padding:20px 16px;
+  }
+
+  .backgroundHeader .smallLabel{
+    font-size:8px;
+  }
+
+  .backgroundHeader h2{
+    font-size:21px;
+  }
+
+  .backgroundActions{
+    align-items:flex-start;
+  }
+}
+
+@media(hover:none){
+  .bannerEditHint{
+    opacity:.8;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,
+  *::before,
+  *::after{
+    transition:none !important;
+    animation:none !important;
+    scroll-behavior:auto !important;
+  }
+}
+/* ------------------------------
+   せのびゴシック 폰트 등록
+------------------------------ */
+
+@font-face{
+  font-family:"Senobi Gothic";
+  src:url("./Senobi-Gothic-Regular.ttf") format("truetype");
+  font-weight:100 400;
+  font-style:normal;
+  font-display:swap;
+}
+
+@font-face{
+  font-family:"Senobi Gothic";
+  src:url("./Senobi-Gothic-Medium.ttf") format("truetype");
+  font-weight:500 600;
+  font-style:normal;
+  font-display:swap;
+}
+
+@font-face{
+  font-family:"Senobi Gothic";
+  src:url("./Senobi-Gothic-Bold.ttf") format("truetype");
+  font-weight:700 900;
+  font-style:normal;
+  font-display:swap;
+}
+
+/* 전체 화면과 책 미리보기 글씨체 통일 */
+
+:root{
+  --logo-font:
+    "Senobi Gothic",
+    "Yu Gothic",
+    sans-serif;
+}
+
+body,
+button,
+input,
+textarea,
+select,
+output,
+dialog,
+.brandLogo,
+.bindBtnLogo,
+.coverLogo,
+.bookOrderLogo,
+.footerLogo,
+#recordingTime{
+  font-family:
+    "Senobi Gothic",
+    "Yu Gothic",
+    sans-serif;
+}
+
+input[type=file]::file-selector-button{
+  font-family:inherit;
+}
+
+/* 폰트 자체가 세로로 긴 형태이므로 자간 조정 */
+
+.brandLogo{
+  font-weight:400;
+  letter-spacing:8px;
+}
+
+.bindBtnLogo{
+  font-weight:400;
+  letter-spacing:5px;
+}
+
+.coverLogo{
+  font-weight:400;
+  letter-spacing:7px;
+}
+
+.bookOrderLogo,
+.footerLogo{
+  font-weight:400;
+  letter-spacing:4px;
+}
+
+.message,
+.captionText{
+  font-weight:400;
+  letter-spacing:1px;
+}
+
+/* 불필요한 감성 문구 제거 */
+
+.brandTagline,
+.brandFooter,
+.bindDescription,
+.bindMenuArea > .menuLabel,
+.siteFooter,
+.bookEyebrow,
+.bookHeader h2,
+.bookIntro,
+.bookStatus,
+.coverEdition,
+.backgroundIntro,
+.sectionHeading > .smallLabel:last-child{
+  display:none !important;
+}
+
+/* 문구 제거 후 레이아웃 정리 */
+
+.brandHero{
+  border-bottom:8px solid var(--bind-blue);
+}
+
+.brandHero .profileBanner{
+  bottom:0;
+  height:100%;
+}
+
+.bookHeader{
+  justify-content:flex-end;
+  padding-bottom:12px;
+}
+
+.bookHeader > div{
+  display:none;
+}
+
+.bookStage{
+  margin-top:0;
+}
+
+.bindMenuArea{
+  padding-top:24px;
+}
+/* ── 사진 ── */
+
+.editor .photoLabel {
+  margin: 20px 0 8px;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.editor .photoInputRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+}
+
+.editor .photoActionBtn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  width: 100%;
+  min-height: 76px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--bind-blue);
+  border-radius: 0;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.editor .photoActionBtn svg {
+  width: 27px;
+  height: 27px;
+  flex: none;
+  color: var(--accent);
+}
+
+.editor .photoActionBtn:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.editor .photoActionBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.editor .photoFileName {
+  min-width: 0;
+  color: var(--muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+/* ── 녹음 ── */
+
+.editor .recorder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0 8px;
+  margin-top: 18px;
+  padding: 5px 0;
+  border: 0;
+  border-block: 1px solid var(--line);
+  background: transparent;
+  text-align: left;
+}
+
+.editor .recorderTop {
+  grid-area: 1 / 1;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 2px 8px;
+}
+
+.editor #recordingTime {
+  grid-area: 1 / 2;
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.editor .recordArea {
+  grid-area: 1 / 3;
+  gap: 0;
+  margin: 0;
+}
+
+/* 아이콘은 작게, 손가락으로 누르는 영역은 44px로 유지 */
+.editor .recordControlBtn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.editor .recordControlBtn:hover:not(:disabled) {
+  background: var(--soft);
+}
+
+.editor .recordIcon {
+  width: 13px;
+  height: 13px;
+}
+
+.editor .stopIcon {
+  width: 11px;
+  height: 11px;
+}
+
+.editor #waveform,
+.editor #audioStatus,
+.editor #audioPreview {
+  grid-column: 1 / -1;
+}
+
+.editor #waveform {
+  height: 26px;
+}
+
+.editor .recorder:not(.isRecording) #waveform {
+  display: none;
+}
+
+.editor .recorder.isRecording {
+  border-color: var(--accent);
+}
+
+.editor #audioStatus {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.editor #audioPreview {
+  width: 100%;
+  margin: 5px 0;
+}
+
+/* 写真プレビューのサムネール表示 */
+.editor .photoActionBtn .draftPhotoThumb {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  flex-shrink: 0;
+  display: block;
+}
+
+/* 写真選択後はカメラアイコンを非表示にする */
+.editor .photoActionBtn.hasPhotoPreview svg {
+  display: none;
+}

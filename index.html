@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f8fa">
+
+ <title>3IND</title>
+<link rel="apple-touch-icon" href="icon.png">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* 写真ボタン */
+
+    .photoInputRow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+
+    .photoActionBtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      background: var(--soft);
+      color: var(--ink);
+      font-size: 12px;
+    }
+
+    .photoActionBtn svg {
+      width: 17px;
+      height: 17px;
+      flex: none;
+    }
+
+    .photoFileName {
+      min-width: 0;
+      color: var(--muted);
+      font-size: 11px;
+      overflow-wrap: anywhere;
+    }
+
+    /* 撮影・写真選択 */
+
+    .photoDialog {
+      width: min(350px, calc(100vw - 32px));
+      margin: auto;
+      padding: 20px;
+      max-height: calc(100vh - 24px);
+      max-height: calc(100dvh - 24px);
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--bind-blue);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .photoDialog::backdrop {
+      background: rgba(15, 30, 40, .55);
+    }
+
+    .photoDialogHeader {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .photoDialogHeader h2 {
+      font-size: 16px;
+      font-weight: 400;
+    }
+
+    .photoDialogOptions {
+      display: grid;
+      gap: 8px;
+    }
+
+    .photoDialogOptions button {
+      width: 100%;
+      min-height: 42px;
+    }
+
+    #cameraView {
+      display: block;
+      width: 100%;
+      max-height: 45vh;
+      margin-bottom: 12px;
+      background: #152129;
+      object-fit: contain;
+    }
+
+    #cameraNotice:not(:empty) {
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    /* 本は元のページ寸法のまま、見える大きさだけを変更 */
+
+    .bookDialog {
+      width: calc(100% - 20px);
+      max-width: none;
+    }
+
+    .bookDialogInner {
+      padding: 16px 12px;
+    }
+
+    .bookHeader {
+      margin: 0 4px;
+      padding-bottom: 8px;
+    }
+
+    .bookStage {
+      margin-top: 0;
+    }
+
+    .bookNavigation {
+      margin-top: 0;
+    }
+
+    /* 注文ボタンは文字とロゴに合わせた幅にする */
+
+    .bookFooter {
+      margin-top: 14px;
+      padding-top: 14px;
+    }
+
+    .bookFooter .bookOrderBtn {
+      display: inline-flex;
+      width: auto;
+      max-width: 100%;
+      min-height: 40px;
+      gap: 12px;
+      padding: 7px 12px 7px 15px;
+    }
+
+    .bookOrderBtn::before {
+      width: 3px;
+    }
+
+    .bookOrderBtn .bookOrderLogo {
+      font-size: 21px;
+      letter-spacing: 2px;
+    }
+
+    .bookOrderBtn .bookOrderLabel {
+      gap: 6px;
+      font-size: 9px;
+      letter-spacing: .2px;
+    }
+
+    .bookOrderBtn .bookOrderLabel > span {
+      width: 19px;
+      height: 19px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .bookDialog {
+        width: calc(100% - 4px);
+        max-height: calc(100vh - 8px);
+        max-height: calc(100dvh - 8px);
+      }
+
+      .bookDialogInner {
+        padding: 10px 2px 14px;
+      }
+
+      .bookHeader {
+        margin: 0 6px;
+        padding-bottom: 6px;
+      }
+
+      .bookFooter {
+        padding-inline: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <button
+    id="menuBtn"
+    class="menuBtn"
+    type="button"
+    aria-label="メニューを開く"
+    aria-controls="sideMenu"
+    aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <div id="menuOverlay" class="menuOverlay"></div>
+
+  <aside
+    id="sideMenu"
+    class="sideMenu"
+    aria-label="プロフィールメニュー"
+    aria-hidden="true"
+    inert>
+
+    <div class="sideMenuHeader">
+      <p class="menuLabel">MY ARCHIVE</p>
+
+      <button
+        id="closeMenuBtn"
+        class="closeMenuBtn"
+        type="button"
+        aria-label="メニューを閉じる">
+        ×
+      </button>
+    </div>
+
+    <div class="profileArea">
+      <div class="profileIcon">ホ</div>
+
+      <div>
+        <p class="profileName">ホセイタロウ</p>
+        <p class="profileAddress">法政大学 多摩キャンパス</p>
+      </div>
+    </div>
+
+    <div class="nightModeArea">
+      <div>
+        <p class="nightModeTitle">ナイトモード</p>
+        <p id="nightModeStatus" class="nightModeStatus">オフ</p>
+      </div>
+
+      <button
+        id="nightModeBtn"
+        class="nightModeBtn"
+        type="button"
+        aria-label="ナイトモードを切り替える"
+        aria-pressed="false">
+        <span class="nightModeKnob"></span>
+      </button>
+    </div>
+
+    <div class="backgroundMenuArea">
+      <button
+        id="backgroundSettingsBtn"
+        class="backgroundSettingsBtn"
+        type="button">
+        <span>
+          <span class="backgroundMenuTitle">背景設定</span>
+          <span class="backgroundMenuDescription">
+            カバー写真を選ぶ・調整する
+          </span>
+        </span>
+        <span aria-hidden="true">↗</span>
+      </button>
+    </div>
+
+    <div class="bindMenuArea">
+      <p class="menuLabel">FROM SCREEN TO PAPER</p>
+
+      <button
+        id="bindBtn"
+        class="bindBtn"
+        type="button"
+        aria-label="本のプレビューを開く">
+        <span class="miniBinding" aria-hidden="true"></span>
+
+        <span class="bindBtnText">
+          <span class="bindBtnKana">バインド</span>
+          <span class="bindBtnLogo">3IND</span>
+          <span class="bindBtnCaption">BOOK PREVIEW</span>
+        </span>
+
+        <span class="bindBtnArrow" aria-hidden="true">↗</span>
+      </button>
+
+      <p class="bindDescription">
+        写真も、言葉も、その日の声も。<br>
+        あなたの日々を、一冊に。
+      </p>
+    </div>
+  </aside>
+
+  <main id="mainContent">
+    <div id="brandHero" class="brandHero">
+      <button
+        id="bannerBtn"
+        class="profileBanner"
+        type="button"
+        aria-label="カバー写真を調整する"
+        hidden>
+        <img id="bannerImage" alt="自分のカバー写真">
+        <span class="bannerEditHint">カバー写真を調整 ↗</span>
+      </button>
+
+      <div class="heroBinding" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <header class="brandHeader">
+        <div>
+          <p class="brandKana">バインド</p>
+          <h1 class="brandLogo" aria-label="バインド">3IND</h1>
+        </div>
+
+        <p class="brandTagline">
+          写真と、言葉と、声。<br>
+          日々を、一冊に。
+        </p>
+      </header>
+
+      <div class="brandFooter">
+        <span>YOUR PERSONAL ARCHIVE</span>
+        <span>日常の、そのつづき。</span>
+      </div>
+    </div>
+
+    <p id="routeStatus" class="routeStatus" role="status" hidden></p>
+
+    <section class="editor" aria-label="思い出を残す">
+      <div class="sectionHeading">
+        <span class="smallLabel">NEW MEMORY</span>
+        <span class="smallLabel">今日の断片</span>
+      </div>
+
+      <textarea
+        id="messageInput"
+        placeholder="今日のことを、ひとこと。"
+        aria-label="メッセージ"
+        aria-describedby="messageCount"></textarea>
+
+      <p id="messageCount" class="messageCount">0 / 140</p>
+
+      <p class="photoLabel">写真を添える（1枚）</p>
+
+      <div class="photoInputRow">
+        <button
+          id="openPhotoBtn"
+          class="photoActionBtn"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="photoDialog">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M3 7h4l2-3h6l2 3h4v13H3z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+
+          写真を撮る
+        </button>
+
+        <span
+          id="photoFileName"
+          class="photoFileName"
+          role="status">写真なし</span>
+      </div>
+
+      <!-- 保存処理はこれまでと同じ photoInput を使用 -->
+      <input id="photoInput" type="file" accept="image/*" hidden>
+
+      <!-- 選択をキャンセルしても、前の写真が消えないように分ける -->
+      <input id="libraryPhotoInput" type="file" accept="image/*" hidden>
+      <input
+        id="cameraPhotoInput"
+        type="file"
+        accept="image/*"
+        capture="environment"
+        hidden>
+
+      <div class="recorder">
+        <div class="recorderTop">
+          <span class="smallLabel">VOICE NOTE</span>
+          <span class="recordingLimit">最大15秒</span>
+        </div>
+
+        <div id="recordingTime">00:00</div>
+        <canvas id="waveform" aria-hidden="true"></canvas>
+
+        <div class="recordArea">
+          <button
+            id="recordBtn"
+            class="recordControlBtn"
+            type="button"
+            aria-label="録音開始">
+            <span class="recordIcon"></span>
+          </button>
+
+          <button
+            id="stopBtn"
+            class="recordControlBtn"
+            type="button"
+            aria-label="録音停止"
+            disabled>
+            <span class="stopIcon"></span>
+          </button>
+        </div>
+
+        <p id="audioStatus" role="status">音声なし</p>
+        <audio id="audioPreview" controls hidden></audio>
+      </div>
+
+      <button id="saveBtn" type="button" disabled>
+        この日を残す
+      </button>
+    </section>
+
+    <section class="timelineSection">
+      <div class="timelineHeading">
+        <div class="timelineTitleArea">
+          <p class="smallLabel">COLLECTED MOMENTS</p>
+
+          <div class="timelineTitleRow">
+            <h2>思い出タイムライン</h2>
+
+            <div
+              class="timelineFilters"
+              role="group"
+              aria-label="表示する年月">
+              <select id="timelineYear" aria-label="表示する年"></select>
+              <select id="timelineMonth" aria-label="表示する月"></select>
+            </div>
+          </div>
+        </div>
+
+        <span id="postCount" class="postCount" aria-live="polite">
+          0 memories
+        </span>
+      </div>
+
+      <div id="timeline"></div>
+    </section>
+
+    <footer class="siteFooter">
+      <span class="footerLogo">3IND</span>
+      <span>日々を、一冊に。</span>
+    </footer>
+  </main>
+
+  <dialog
+    id="photoDialog"
+    class="photoDialog"
+    aria-labelledby="photoDialogTitle">
+    <div class="photoDialogHeader">
+      <h2 id="photoDialogTitle">写真を添える</h2>
+
+      <button
+        id="closePhotoBtn"
+        class="closeMenuBtn"
+        type="button"
+        aria-label="写真メニューを閉じる">
+        ×
+      </button>
+    </div>
+
+    <video id="cameraView" autoplay muted playsinline hidden></video>
+    <p id="cameraNotice" role="status"></p>
+
+    <div class="photoDialogOptions">
+      <button id="startCameraBtn" class="primaryBtn" type="button">
+        カメラで撮影
+      </button>
+
+      <button id="takePhotoBtn" class="primaryBtn" type="button" hidden>
+        撮影する
+      </button>
+
+      <button id="choosePhotoBtn" class="secondaryBtn" type="button">
+        写真を選ぶ
+      </button>
+    </div>
+  </dialog>
+
+  <dialog
+    id="backgroundDialog"
+    class="backgroundDialog"
+    aria-labelledby="backgroundTitle">
+
+    <div class="backgroundDialogInner">
+      <header class="backgroundHeader">
+        <div>
+          <p class="smallLabel">YOUR PERSONAL COVER</p>
+          <h2 id="backgroundTitle">背景設定</h2>
+        </div>
+
+        <button
+          id="closeBackgroundBtn"
+          class="closeMenuBtn"
+          type="button"
+          aria-label="背景設定を閉じる"
+          autofocus>
+          ×
+        </button>
+      </header>
+
+      <p class="backgroundIntro">
+        お気に入りの一枚を、あなたのページに。
+      </p>
+
+      <div id="cropViewport" class="cropViewport">
+        <canvas
+          id="cropCanvas"
+          width="1500"
+          height="500"
+          aria-label="カバー写真の切り取りプレビュー"></canvas>
+
+        <p id="cropPlaceholder">
+          写真を選択してください<br>
+          <span>ロゴの背景に表示する写真</span>
+        </p>
+      </div>
+
+      <p class="cropHelp">
+        写真をドラッグして位置を調整できます。
+        背景色は写真に合わせて自動で変わります。
+      </p>
+
+      <label class="backgroundChooseBtn" for="backgroundInput">
+        写真を選ぶ・変更する
+      </label>
+
+      <input
+        id="backgroundInput"
+        class="visuallyHidden"
+        type="file"
+        accept="image/*">
+
+      <fieldset id="cropControls" class="cropControls" disabled>
+        <legend class="visuallyHidden">写真の表示範囲</legend>
+
+        <label for="cropZoom">
+          拡大
+          <output id="cropZoomValue">100%</output>
+        </label>
+
+        <input
+          id="cropZoom"
+          type="range"
+          min="1"
+          max="3"
+          step="0.01"
+          value="1">
+
+        <label for="cropX">左右の位置</label>
+        <input
+          id="cropX"
+          type="range"
+          min="0"
+          max="100"
+          step="0.1"
+          value="50">
+
+        <label for="cropY">上下の位置</label>
+        <input
+          id="cropY"
+          type="range"
+          min="0"
+          max="100"
+          step="0.1"
+          value="50">
+
+        <button id="resetCropBtn" class="subtleBtn" type="button">
+          位置・拡大をリセット
+        </button>
+      </fieldset>
+
+      <p
+        id="backgroundStatus"
+        class="backgroundStatus"
+        role="status"></p>
+
+      <div class="backgroundActions">
+        <button
+          id="removeBackgroundBtn"
+          class="subtleBtn"
+          type="button"
+          disabled>
+          初期状態に戻す
+        </button>
+
+        <div>
+          <button
+            id="cancelBackgroundBtn"
+            class="secondaryBtn"
+            type="button">
+            キャンセル
+          </button>
+
+          <button
+            id="saveBackgroundBtn"
+            class="primaryBtn"
+            type="button"
+            disabled>
+            保存する
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog
+    id="bookDialog"
+    class="bookDialog"
+    aria-labelledby="bookTitle">
+
+    <div class="bookDialogInner">
+      <header class="bookHeader">
+        <div>
+          <p class="bookEyebrow">FROM SCREEN TO PAPER</p>
+          <h2 id="bookTitle">日々を、一冊に。</h2>
+        </div>
+
+        <button
+          id="closeBookBtn"
+          class="closeBookBtn"
+          type="button"
+          aria-label="プレビューを閉じる"
+          autofocus>
+          ×
+        </button>
+      </header>
+
+      <div class="bookIntro">
+        <p>写真と、言葉と、その日の声。</p>
+        <span class="previewBadge">BOOK PREVIEW</span>
+      </div>
+
+      <p id="bookStatus" class="bookStatus" role="status"></p>
+
+      <div class="bookStage">
+        <div class="bookObject">
+          <div class="bookCover" aria-hidden="true"></div>
+          <div class="bookPageEdges" aria-hidden="true"></div>
+
+          <div
+            id="bookSpread"
+            class="bookSpread"
+            aria-label="本の見開き"></div>
+        </div>
+      </div>
+
+      <nav class="bookNavigation" aria-label="プレビューのページ移動">
+        <button id="prevSpreadBtn" class="pageNavBtn" type="button">
+          ← 前へ
+        </button>
+
+        <span
+          id="spreadIndicator"
+          class="spreadIndicator"
+          aria-live="polite"></span>
+
+        <button id="nextSpreadBtn" class="pageNavBtn" type="button">
+          次へ →
+        </button>
+      </nav>
+
+      <div id="bookAudioArea" class="bookAudioArea" hidden>
+        <audio id="bookAudioPlayer" aria-label="本の音声" controls></audio>
+      </div>
+
+      <footer class="bookFooter">
+        <a
+          class="bookOrderBtn"
+          href="https://www.google.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="本にする（現在はGoogleを新しいタブで開きます）">
+          <span class="bookOrderLogo">3IND</span>
+
+          <span class="bookOrderLabel">
+            この日々を、本にする
+            <span aria-hidden="true">↗</span>
+          </span>
+        </a>
+
+        <p class="bookPrototypeNote">
+          現在は仮リンクとしてGoogleを開きます。
+          注文・発送は行いません。
+        </p>
+
+        <p class="bookPrototypeNote">
+          音声QRは、記録を保存した同じ端末・ブラウザ用です。
+          別の端末で聴くための音声共有は未対応です。
+        </p>
+      </footer>
+    </div>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="sketch.js"></script>
+
+  <script>
+    (() => {
+      const byId = id => document.getElementById(id);
+
+      // ------------------------------
+      // 写真の撮影・選択
+      // ------------------------------
+
+      const dialog = byId("photoDialog");
+      const openButton = byId("openPhotoBtn");
+      const cameraButton = byId("startCameraBtn");
+      const shutterButton = byId("takePhotoBtn");
+      const chooseButton = byId("choosePhotoBtn");
+      const video = byId("cameraView");
+      const notice = byId("cameraNotice");
+
+      const storedInput = byId("photoInput");
+      const libraryInput = byId("libraryPhotoInput");
+      const cameraInput = byId("cameraPhotoInput");
+      const fileName = byId("photoFileName");
+
+      let cameraStream = null;
+      let cameraSession = 0;
+
+      function syncPhotoButton() {
+        openButton.disabled = storedInput.disabled;
+        fileName.textContent =
+          storedInput.files[0]?.name || "写真なし";
+      }
+
+      storedInput.addEventListener("change", syncPhotoButton);
+
+      // 保存完了時、元の sketch.js が写真欄を空にしたら表示も戻す。
+      new MutationObserver(syncPhotoButton).observe(storedInput, {
+        attributes: true,
+        attributeFilter: ["disabled"]
+      });
+
+      function stopCamera() {
+        cameraSession++;
+
+        if (cameraStream) {
+          cameraStream.getTracks().forEach(track => track.stop());
+          cameraStream = null;
+        }
+
+        video.pause();
+        video.srcObject = null;
+        video.hidden = true;
+
+        cameraButton.hidden = false;
+        cameraButton.disabled = false;
+        shutterButton.hidden = true;
+        shutterButton.disabled = false;
+      }
+
+      function usePhoto(files) {
+        if (!files || !files.length || storedInput.disabled) {
+          return;
+        }
+
+        storedInput.files = files;
+        storedInput.dispatchEvent(new Event("change", {
+          bubbles: true
+        }));
+
+        if (dialog.open) {
+          dialog.close();
+        }
+      }
+
+      openButton.addEventListener("click", () => {
+        stopCamera();
+        notice.textContent = "";
+        dialog.showModal();
+        cameraButton.focus();
+      });
+
+      byId("closePhotoBtn").addEventListener("click", () => {
+        dialog.close();
+      });
+
+      dialog.addEventListener("close", stopCamera);
+      window.addEventListener("pagehide", stopCamera);
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && dialog.open) {
+          stopCamera();
+        }
+      });
+
+      function receivePickedPhoto(event) {
+        const picker = event.currentTarget;
+
+        if (!picker.files.length) {
+          return;
+        }
+
+        try {
+          usePhoto(picker.files);
+        } catch {
+          notice.textContent =
+            "写真を読み込めませんでした。もう一度選んでください。";
+        }
+      }
+
+      libraryInput.addEventListener("change", receivePickedPhoto);
+      cameraInput.addEventListener("change", receivePickedPhoto);
+
+      chooseButton.addEventListener("click", () => {
+        stopCamera();
+        notice.textContent = "";
+        libraryInput.value = "";
+        libraryInput.click();
+      });
+
+      cameraButton.addEventListener("click", async () => {
+        notice.textContent = "";
+
+        // スマートフォンでは端末の撮影画面を使用する。
+        const handheld =
+          navigator.userAgentData?.mobile ||
+          /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+          (
+            navigator.platform === "MacIntel" &&
+            navigator.maxTouchPoints > 1
+          );
+
+        if (handheld) {
+          cameraInput.value = "";
+          cameraInput.click();
+          return;
+        }
+
+        if (!navigator.mediaDevices?.getUserMedia) {
+          notice.textContent =
+            "カメラを使用できません。「写真を選ぶ」から写真を追加できます。";
+          return;
+        }
+
+        const session = ++cameraSession;
+
+        cameraButton.disabled = true;
+        notice.textContent = "カメラを準備中…";
+
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: false
+          });
+
+          if (session !== cameraSession || !dialog.open) {
+            stream.getTracks().forEach(track => track.stop());
+            return;
+          }
+
+          cameraStream = stream;
+          video.srcObject = stream;
+          video.hidden = false;
+
+          await video.play();
+
+          if (session !== cameraSession || !dialog.open) {
+            return;
+          }
+
+          notice.textContent = "";
+          cameraButton.hidden = true;
+          shutterButton.hidden = false;
+          shutterButton.focus();
+        } catch (error) {
+          if (session !== cameraSession || !dialog.open) {
+            return;
+          }
+
+          stopCamera();
+
+          notice.textContent = error.name === "NotAllowedError"
+            ? "カメラの使用を許可するか、「写真を選ぶ」を押してください。"
+            : "カメラを開けませんでした。「写真を選ぶ」から写真を追加できます。";
+        }
+      });
+
+      shutterButton.addEventListener("click", async () => {
+        if (!cameraStream || !video.videoWidth || !video.videoHeight) {
+          notice.textContent = "映像が表示されてから撮影してください。";
+          return;
+        }
+
+        const session = cameraSession;
+        shutterButton.disabled = true;
+
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = video.videoWidth;
+          canvas.height = video.videoHeight;
+
+          const context = canvas.getContext("2d");
+          context.drawImage(video, 0, 0);
+
+          const blob = await new Promise(resolve => {
+            canvas.toBlob(resolve, "image/jpeg", 0.92);
+          });
+
+          if (session !== cameraSession || !dialog.open) {
+            return;
+          }
+
+          if (!blob) {
+            throw new Error("撮影失敗");
+          }
+
+          const photo = new File(
+            [blob],
+            `photo-${Date.now()}.jpg`,
+            { type: "image/jpeg" }
+          );
+
+          const transfer = new DataTransfer();
+          transfer.items.add(photo);
+          usePhoto(transfer.files);
+        } catch {
+          if (session === cameraSession && dialog.open) {
+            notice.textContent =
+              "写真を保存できませんでした。もう一度撮影するか、写真を選んでください。";
+          }
+        } finally {
+          if (session === cameraSession) {
+            shutterButton.disabled = false;
+          }
+        }
+      });
+
+      syncPhotoButton();
+
+      // ------------------------------
+      // 本のプレビュー
+      // ------------------------------
+
+      const previewDialog = byId("bookDialog");
+      const stage = previewDialog.querySelector(".bookStage");
+      const book = previewDialog.querySelector(".bookObject");
+
+      function fitBookToScreen() {
+        if (!previewDialog.open || !stage.clientWidth) {
+          return;
+        }
+
+        const coverOnly = book.classList.contains("isCover");
+
+        // 表紙は中央の440px、見開きは880px全体が表示対象。
+        const pageWidth = coverOnly ? BOOK_WIDTH / 2 : BOOK_WIDTH;
+
+        // 紙の外側に出ている表紙の縁も含める。
+        const visibleWidth = pageWidth + 8;
+        const visibleHeight = BOOK_HEIGHT + 9;
+
+        const paddingX = stage.clientWidth < 600 ? 2 : 8;
+        const paddingY = stage.clientWidth < 600 ? 7 : 12;
+
+        const viewportHeight =
+          window.visualViewport?.height || window.innerHeight;
+
+        const headerHeight =
+          previewDialog.querySelector(".bookHeader").offsetHeight;
+
+        const navHeight =
+          previewDialog.querySelector(".bookNavigation").offsetHeight;
+
+        const availableWidth = Math.max(
+          1,
+          stage.clientWidth - paddingX * 2
+        );
+
+        // 閉じるボタンとページ送りを含めて画面内に収める。
+        // 下部の注文欄は必要に応じてダイアログ内をスクロール。
+        const availableHeight = Math.max(
+          1,
+          viewportHeight - headerHeight - navHeight - paddingY * 2 - 56
+        );
+
+        const scale = Math.min(
+          availableWidth / visibleWidth,
+          availableHeight / visibleHeight
+        );
+
+        book.style.left =
+          `${(stage.clientWidth - BOOK_WIDTH * scale) / 2}px`;
+
+        book.style.top = `${paddingY}px`;
+        book.style.transform = `scale(${scale})`;
+
+        stage.style.height =
+          `${Math.ceil(visibleHeight * scale + paddingY * 2)}px`;
+      }
+
+      // 元のページ送り・プレビュー表示からも同じ計算を呼ぶ。
+      resizeBookPreview = fitBookToScreen;
+
+      // sketch.js の初期化時に登録済みの監視処理の後にも反映する。
+      let fitFrame = 0;
+
+      function scheduleBookFit() {
+        cancelAnimationFrame(fitFrame);
+        fitFrame = requestAnimationFrame(fitBookToScreen);
+      }
+
+      if ("ResizeObserver" in window) {
+        new ResizeObserver(scheduleBookFit).observe(previewDialog);
+      }
+
+      new MutationObserver(scheduleBookFit).observe(previewDialog, {
+        attributes: true,
+        attributeFilter: ["open"]
+      });
+
+      window.addEventListener("resize", scheduleBookFit);
+      window.visualViewport?.addEventListener("resize", scheduleBookFit);
+    })();
+  </script>
+</body>
+</html>
